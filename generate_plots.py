@@ -34,6 +34,21 @@ def generate_data(seed):
     sensor_a = rng.normal(25, 3, 200)
     sensor_b = rng.normal(27, 4.5, 200)
     return sensor_a, sensor_b, timestamps
+# Create plot_scatter(sensor_a, sensor_b, timestamps, ax) that draws`
+# a scatter plot of sensor_a vs. sensor_b with points colored by timestamps.
+# Include a colorbar, axis labels, and title. NumPy-style docstring.
+# Modifies ax in place, returns None.
+def plot_scatter(sensor_a, sensor_b, timestamps, ax):
+    """
+    Plot scatter of sensor readings versus time.
+    """
+    ax.scatter(timestamps, sensor_a, color='blue', label='Sensor A')
+    ax.scatter(timestamps, sensor_b, color='orange', label='Sensor B')
+
+    ax.set_xlabel('Time (s)')
+    ax.set_ylabel('Temperature (°C)')
+    ax.set_title('Sensor Readings Over Time')
+    ax.legend()
 # Create plot_histogram(sensor_a, sensor_b, ax) that draws
 # overlaid histograms with 30 bins and alpha=0.5.
 # Add vertical dashed lines at each sensor's mean.
@@ -97,14 +112,15 @@ def main():
     """
     Main function to generate data and create plots.
     """
-    sensor_a, sensor_b, timestamps = generate_data(seed=1234)
+    sensor_a, sensor_b, timestamps = generate_data(seed=5356)
 
-    fig, axs = plt.subplots(1, 3, figsize=(15, 5))
+    fig, axs = plt.subplots(2, 2, figsize=(10, 8))
+    axs = axs.flatten()
 
     plot_scatter(sensor_a, sensor_b, timestamps, axs[0])
     plot_histogram(sensor_a, sensor_b, axs[1])
     plot_box(sensor_a, sensor_b, axs[2])
-
+    axs[3].axis('off')
     plt.tight_layout()
     plt.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')
     plt.show()
